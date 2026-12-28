@@ -1,0 +1,6 @@
+{
+  "name": "القرآن الكريم والذكر الحكيم",
+  "description": "موقع إسلامي شامل يجمع بين القرآن الكريم، الأذكار، مواقيت الصلاة والقبلة، صدقة جارية على روح المرحوم محمد رمضان محمد مطر رحمه الله",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

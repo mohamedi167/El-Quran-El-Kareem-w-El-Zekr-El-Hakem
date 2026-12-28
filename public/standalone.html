@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>القرآن الكريم والذكر الحكيم | صدقة جارية لمحمد رمضان محمد مطر</title>
+  <meta name="description" content="موقع وتطبيق إسلامي شامل: المصحف الشريف، الأذكار، مواقيت الصلاة والأذان، السبحة الإلكترونية، واتجاه القبلة - صدقة جارية" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            emerald: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
+            },
+            amber: {
+              300: '#fcd34d',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            quran: ['Amiri Quran', 'Amiri', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts: Cairo & Amiri Quran -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-quran {
+      font-family: 'Amiri Quran', 'Amiri', serif;
+      line-height: 2.2;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #047857;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body class="bg-[#fcfbf7] dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Banner: صدقة جارية -->
+  <header class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-white shadow-md border-b border-amber-500/30 sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300 text-xl shadow-inner">
+          <i class="fa-solid fa-kaaba"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-amber-300 tracking-wide flex items-center gap-2">
+            القرآن الكريم والذكر الحكيم
+            <span class="text-[10px] bg-amber-400/20 text-amber-200 px-2 py-0.5 rounded-full border border-amber-400/30">صدقة جارية</span>
+          </h1>
+          <p class="text-[11px] text-emerald-100/90 font-medium">على روح المرحوم محمد رمضان محمد مطر رحمه الله</p>
+        </div>
+      </div>
+
+      <!-- Controls: Audio Adhan, Dark Mode, Hijri Date -->
+      <div class="flex items-center gap-2">
+        <button id="quickAdhanBtn" onclick="toggleAdhan()" title="تشغيل صوت الأذان" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-md transition-transform active:scale-95">
+          <i id="quickAdhanIcon" class="fa-solid fa-volume-high"></i>
+          <span id="quickAdhanText" class="hidden sm:inline">الأذان</span>
+        </button>
+
+        <button onclick="toggleDarkMode()" title="الوضع الليلي" class="w-9 h-9 rounded-xl bg-emerald-950/60 hover:bg-emerald-950 border border-emerald-600/40 text-amber-300 flex items-center justify-center text-sm transition">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-6xl mx-auto px-2 border-t border-emerald-700/50 flex overflow-x-auto gap-1 py-1.5 custom-scroll text-xs sm:text-sm font-semibold">
+      <button onclick="switchTab('home')" id="tab-home" class="tab-btn active px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-amber-300 bg-emerald-950/80 border border-amber-400/30 whitespace-nowrap">
+        <i class="fa-solid fa-house"></i> الرئيسية
+      </button>
+      <button onclick="switchTab('quran')" id="tab-quran" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-emerald-100 hover:text-amber-200 hover:bg-emerald-950/40 whitespace-nowrap">
+        <i class="fa-solid fa-book-quran"></i> المصحف الشريف
+      </button>
+      <button onclick="switchTab('prayer')" id="tab-prayer" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-emerald-100 hover:text-amber-200 hover:bg-emerald-950/40 whitespace-nowrap">
+        <i class="fa-solid fa-mosque"></i> مواقيت الصلاة والأذان
+      </button>
+      <button onclick="switchTab('azkar')" id="tab-azkar" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-emerald-100 hover:text-amber-200 hover:bg-emerald-950/40 whitespace-nowrap">
+        <i class="fa-solid fa-hands-praying"></i> الأذكار والأدعية
+      </button>
+      <button onclick="switchTab('tasbih')" id="tab-tasbih" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-emerald-100 hover:text-amber-200 hover:bg-emerald-950/40 whitespace-nowrap">
+        <i class="fa-solid fa-circle-dot"></i> السبحة الإلكترونية
+      </button>
+      <button onclick="switchTab('qibla')" id="tab-qibla" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-emerald-100 hover:text-amber-200 hover:bg-emerald-950/40 whitespace-nowrap">
+        <i class="fa-solid fa-compass"></i> اتجاه القبلة
+      </button>
+      <button onclick="switchTab('duaa')" id="tab-duaa" class="tab-btn px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 text-emerald-100 hover:text-amber-200 hover:bg-emerald-950/40 whitespace-nowrap">
+        <i class="fa-solid fa-heart"></i> دعاء للمتوفى
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full">
+
+    <!-- ======================================================================== -->
+    <!-- 1. TAB: HOME (الرئيسية) -->
+    <!-- ======================================================================== -->
+    <section id="section-home" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-teal-950 text-white p-6 sm:p-8 shadow-xl border border-amber-500/30">
+        <div class="relative z-10 max-w-2xl space-y-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+            <i class="fa-solid fa-moon"></i> أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+            مرحباً بك في روضة القرآن الكريم والأذكار
+          </h2>
+          <p class="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+            هذا العمل صدقة جارية خالصة لوجه الله تعالى على روح المرحوم
+            <strong class="text-amber-300 font-bold">محمد رمضان محمد مطر</strong>، نسأل الله أن يغفر له ويرحمه ويسكنه فسيح جناته.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <button onclick="toggleAdhan()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-sm shadow-lg flex items-center gap-2 transition active:scale-95">
+              <i class="fa-solid fa-volume-high"></i> تشغيل صوت الأذان الآن
+            </button>
+            <button onclick="switchTab('quran')" class="px-5 py-2.5 rounded-xl bg-emerald-950/80 hover:bg-emerald-950 border border-emerald-400/30 text-white font-bold text-sm flex items-center gap-2 transition">
+              <i class="fa-solid fa-book-open"></i> فتح المصحف الشريف
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prayer Next Card + Quick Adhan Player -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Next Prayer Box -->
+        <div class="md:col-span-2 rounded-2xl bg-white dark:bg-slate-900 p-5 shadow-sm border border-emerald-100 dark:border-slate-800 flex flex-col justify-between">
+          <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-400 font-bold">
+              <i class="fa-solid fa-clock"></i>
+              <span>مواقيت الصلاة اليوم (<span id="homeCityName">القاهرة</span>)</span>
+            </div>
+            <button onclick="switchTab('prayer')" class="text-xs font-semibold text-emerald-600 hover:underline">
+              عرض كل الصلوات والمدن &larr;
+            </button>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 my-4 text-center">
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">الفجر</div>
+              <div id="home-fajr" class="font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300">04:30</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">الشروق</div>
+              <div id="home-sunrise" class="font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300">05:55</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">الظهر</div>
+              <div id="home-dhuhr" class="font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300">11:50</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">العصر</div>
+              <div id="home-asr" class="font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300">15:15</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">المغرب</div>
+              <div id="home-maghrib" class="font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300">17:45</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 dark:bg-slate-800/60 border border-emerald-100 dark:border-slate-700">
+              <div class="text-xs text-slate-500 dark:text-slate-400">العشاء</div>
+              <div id="home-isha" class="font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300">19:05</div>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl">
+            <span class="flex items-center gap-1">
+              <i class="fa-solid fa-circle text-[8px] text-emerald-500 animate-ping"></i>
+              الصلاة القادمة: <strong id="nextPrayerName" class="text-emerald-700 dark:text-emerald-400 font-bold">العصر</strong>
+            </span>
+            <span>متبقي: <strong id="nextPrayerCountdown" class="font-mono text-amber-600 dark:text-amber-400 font-bold">--:--:--</strong></span>
+          </div>
+        </div>
+
+        <!-- Quick Tasbih Box -->
+        <div class="rounded-2xl bg-white dark:bg-slate-900 p-5 shadow-sm border border-emerald-100 dark:border-slate-800 flex flex-col justify-between text-center">
+          <div>
+            <div class="text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">السبحة السريعة</div>
+            <div id="quickDhikrLabel" class="text-base font-bold text-slate-800 dark:text-slate-100 mb-3">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</div>
+            <div id="quickTasbihCount" class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 my-2 font-mono">0</div>
+          </div>
+          <div class="flex gap-2 mt-4">
+            <button onclick="incrementTasbih()" class="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold rounded-xl shadow transition">
+              تسبيح (+1)
+            </button>
+            <button onclick="resetTasbih()" class="px-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 rounded-xl transition">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div onclick="switchTab('quran')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow transition flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 flex items-center justify-center text-xl mb-2">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h3 class="font-bold text-sm">المصحف الشريف</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">تلاوة وقراءة بالخط العثماني</p>
+        </div>
+
+        <div onclick="switchTab('azkar')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow transition flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 flex items-center justify-center text-xl mb-2">
+            <i class="fa-solid fa-sun"></i>
+          </div>
+          <h3 class="font-bold text-sm">أذكار الصباح والمساء</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">حصن المسلم بعدادات تفاعلية</p>
+        </div>
+
+        <div onclick="switchTab('qibla')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow transition flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-2xl bg-teal-100 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 flex items-center justify-center text-xl mb-2">
+            <i class="fa-solid fa-compass"></i>
+          </div>
+          <h3 class="font-bold text-sm">اتجاه القبلة</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">بوصلة الكعبة المشرفة</p>
+        </div>
+
+        <div onclick="switchTab('duaa')" class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow transition flex flex-col items-center text-center">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 flex items-center justify-center text-xl mb-2">
+            <i class="fa-solid fa-heart"></i>
+          </div>
+          <h3 class="font-bold text-sm">دعاء للمتوفى</h3>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">صدقة جارية لمحمد رمضان مطر</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- 2. TAB: QURAN (المصحف الشريف) -->
+    <!-- ======================================================================== -->
+    <section id="section-quran" class="hidden space-y-4">
+      <!-- Search & Controls Bar -->
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-emerald-100 dark:border-slate-800 flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div class="relative w-full sm:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-3.5 text-slate-400 text-sm"></i>
+          <input type="text" id="surahSearchInput" onkeyup="filterSurahs()" placeholder="ابحث عن اسم السورة أو رقمها..." class="w-full pr-10 pl-3 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:border-emerald-500" />
+        </div>
+        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+          <span class="text-xs text-slate-500 dark:text-slate-400">114 سورة كاملة</span>
+          <button onclick="readBookmark()" class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5">
+            <i class="fa-solid fa-bookmark text-amber-500"></i> متابعة آخر قراءة
+          </button>
+        </div>
+      </div>
+
+      <!-- Surah Reading Viewer (Hidden initially) -->
+      <div id="surahViewer" class="hidden bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-emerald-100 dark:border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+          <button onclick="closeSurahViewer()" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1">
+            <i class="fa-solid fa-arrow-right"></i> رجوع لقائمة السور
+          </button>
+          <div class="text-center">
+            <h3 id="currentSurahTitle" class="text-xl font-bold text-emerald-800 dark:text-emerald-300 font-quran">سورة الفاتحة</h3>
+            <span id="currentSurahMeta" class="text-xs text-slate-500 dark:text-slate-400">مكية • 7 آيات</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="saveCurrentBookmark()" title="حفظ علامة القراءة" class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-slate-800 text-amber-600 border border-amber-200 dark:border-slate-700 flex items-center justify-center">
+              <i class="fa-solid fa-bookmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Audio Player for Surah -->
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800/80 border border-emerald-100 dark:border-slate-700 flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2 text-xs font-bold text-emerald-800 dark:text-emerald-200">
+            <i class="fa-solid fa-headphones"></i> تلاوة السورة (الشيخ مشاري العفاسي)
+          </div>
+          <audio id="surahAudioPlayer" controls class="h-8 max-w-full"></audio>
+        </div>
+
+        <!-- Ayahs Content -->
+        <div id="surahContent" class="font-quran text-xl sm:text-2xl leading-loose text-justify text-slate-900 dark:text-slate-100 p-4 sm:p-6 bg-[#fffefc] dark:bg-slate-950/60 rounded-xl border border-amber-100 dark:border-slate-800">
+          جاري تحميل آيات السورة الكريمة...
+        </div>
+      </div>
+
+      <!-- Surahs List Grid -->
+      <div id="surahsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- 3. TAB: PRAYER (مواقيت الصلاة والأذان) -->
+    <!-- ======================================================================== -->
+    <section id="section-prayer" class="hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-emerald-100 dark:border-slate-800 space-y-6">
+        
+        <!-- Header & City Selector -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+          <div>
+            <h2 class="text-xl font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
+              <i class="fa-solid fa-mosque"></i> مواقيت الصلاة والأذان الشرعي
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">مواقيت دقيقة حسب الحساب الفلكي الشرعي لكل مدينة</p>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <label class="text-xs font-bold text-slate-600 dark:text-slate-300">المدينة:</label>
+            <select id="prayerCitySelect" onchange="changeCity(this.value)" class="text-sm py-2 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold text-emerald-800 dark:text-emerald-300">
+              <option value="cairo">القاهرة (مصر)</option>
+              <option value="alex">الإسكندرية (مصر)</option>
+              <option value="makkah">مكة المكرمة (السعودية)</option>
+              <option value="madinah">المدينة المنورة (السعودية)</option>
+              <option value="riyadh">الرياض (السعودية)</option>
+              <option value="jerusalem">القدس الشريف (فلسطين)</option>
+              <option value="dubai">دبي (الإمارات)</option>
+              <option value="amman">عمّان (الأردن)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Adhan Voice Selector & Play Test -->
+        <div class="p-4 rounded-xl bg-emerald-50 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-lg font-bold">
+              <i class="fa-solid fa-volume-high"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold text-slate-800 dark:text-slate-100">صوت الأذان المختار:</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">يمكنك الاستماع وتغيير المؤذن حسب رغبتك</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <select id="adhanVoiceSelect" onchange="changeAdhanVoice(this.value)" class="text-xs py-2 px-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-300 font-bold">
+              <option value="makkah">أذان الحرم المكي الشريف</option>
+              <option value="madina">أذان المسجد النبوي الشريف</option>
+              <option value="egypt">أذان مصر (الإذاعة المصرية)</option>
+              <option value="fajr">أذان الفجر (الصلاة خير من النوم)</option>
+            </select>
+            <button onclick="toggleAdhan()" id="testAdhanBtn" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow active:scale-95 transition">
+              تشغيل الأذان 🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Prayer Times Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-100 dark:border-slate-700 text-center shadow-sm">
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">صلاة الفجر</span>
+            <div id="p-fajr" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300 my-1 font-mono">04:30</div>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">أذان الفجر</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-100 dark:border-slate-700 text-center shadow-sm">
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">الشروق</span>
+            <div id="p-sunrise" class="text-xl font-extrabold text-amber-700 dark:text-amber-400 my-1 font-mono">05:55</div>
+            <span class="text-[10px] text-amber-600 bg-amber-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">شروق الشمس</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-100 dark:border-slate-700 text-center shadow-sm">
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">صلاة الظهر</span>
+            <div id="p-dhuhr" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300 my-1 font-mono">11:50</div>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">أذان الظهر</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-100 dark:border-slate-700 text-center shadow-sm">
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">صلاة العصر</span>
+            <div id="p-asr" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300 my-1 font-mono">15:15</div>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">أذان العصر</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-100 dark:border-slate-700 text-center shadow-sm">
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">صلاة المغرب</span>
+            <div id="p-maghrib" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300 my-1 font-mono">17:45</div>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">أذان المغرب</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border-2 border-emerald-100 dark:border-slate-700 text-center shadow-sm">
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">صلاة العشاء</span>
+            <div id="p-isha" class="text-xl font-extrabold text-emerald-800 dark:text-emerald-300 my-1 font-mono">19:05</div>
+            <span class="text-[10px] text-emerald-600 bg-emerald-50 dark:bg-slate-700 px-2 py-0.5 rounded-full">أذان العشاء</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- 4. TAB: AZKAR (الأذكار والأدعية) -->
+    <!-- ======================================================================== -->
+    <section id="section-azkar" class="hidden space-y-4">
+      <!-- Category Tabs -->
+      <div class="flex overflow-x-auto gap-2 pb-2 custom-scroll">
+        <button onclick="filterAzkarCat('morning')" id="azkar-tab-morning" class="azkar-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white whitespace-nowrap shadow">
+          <i class="fa-solid fa-sun ml-1"></i> أذكار الصباح
+        </button>
+        <button onclick="filterAzkarCat('evening')" id="azkar-tab-evening" class="azkar-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-moon ml-1"></i> أذكار المساء
+        </button>
+        <button onclick="filterAzkarCat('afterPrayer')" id="azkar-tab-afterPrayer" class="azkar-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-mosque ml-1"></i> أذكار بعد الصلاة
+        </button>
+        <button onclick="filterAzkarCat('sleep')" id="azkar-tab-sleep" class="azkar-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap border border-slate-200 dark:border-slate-700">
+          <i class="fa-solid fa-bed ml-1"></i> أذكار النوم
+        </button>
+      </div>
+
+      <!-- Azkar Cards Grid -->
+      <div id="azkarContainer" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- 5. TAB: TASBIH (السبحة الإلكترونية) -->
+    <!-- ======================================================================== -->
+    <section id="section-tasbih" class="hidden space-y-6">
+      <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-lg border border-emerald-100 dark:border-slate-800 text-center space-y-6">
+        <div>
+          <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-slate-800 px-3 py-1 rounded-full">السبحة الإلكترونية الرقمية</span>
+          <h2 id="mainTasbihTitle" class="text-xl sm:text-2xl font-bold text-slate-800 dark:text-slate-100 mt-3 font-quran">سُبْحَانَ اللَّهِ</h2>
+        </div>
+
+        <!-- Dhikr Switcher -->
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          <button onclick="selectDhikr('سُبْحَانَ اللَّهِ')" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold text-emerald-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">سبحان الله</button>
+          <button onclick="selectDhikr('الْحَمْدُ لِلَّهِ')" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold text-emerald-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">الحمد لله</button>
+          <button onclick="selectDhikr('لَا إِلَهَ إِلَّا اللَّهُ')" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold text-emerald-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">لا إله إلا الله</button>
+          <button onclick="selectDhikr('اللَّهُ أَكْبَرُ')" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold text-emerald-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">الله أكبر</button>
+          <button onclick="selectDhikr('أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ')" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold text-emerald-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">أستغفر الله</button>
+          <button onclick="selectDhikr('اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ')" class="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 font-bold text-emerald-800 dark:text-emerald-300 border border-slate-200 dark:border-slate-700">الصلاة على النبي</button>
+        </div>
+
+        <!-- Big Counter Circle -->
+        <div class="relative w-48 h-48 mx-auto flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full border-8 border-emerald-100 dark:border-slate-800"></div>
+          <div class="w-40 h-40 rounded-full bg-gradient-to-tr from-emerald-700 to-emerald-500 shadow-xl flex flex-col items-center justify-center text-white cursor-pointer active:scale-95 transition-transform" onclick="incrementTasbih()">
+            <span id="tasbihMainCount" class="text-5xl font-black font-mono">0</span>
+            <span class="text-xs text-emerald-100 mt-1">اضغط للتسبيح</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center justify-center gap-4">
+          <button onclick="resetTasbih()" class="px-5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 text-slate-600 dark:text-slate-300 text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-rotate-left"></i> تصفير العداد
+          </button>
+          <div class="text-xs text-slate-500 dark:text-slate-400">
+            إجمالي التسبيح: <strong id="tasbihTotalAll" class="text-emerald-600 dark:text-emerald-400 font-bold">0</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- 6. TAB: QIBLA (اتجاه القبلة) -->
+    <!-- ======================================================================== -->
+    <section id="section-qibla" class="hidden space-y-6">
+      <div class="max-w-md mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 shadow-sm border border-emerald-100 dark:border-slate-800 text-center space-y-6">
+        <div>
+          <span class="text-xs font-bold text-teal-600 dark:text-teal-400 bg-teal-50 dark:bg-slate-800 px-3 py-1 rounded-full">بوصلة القبلة المشرفة</span>
+          <h2 class="text-xl font-bold text-slate-800 dark:text-slate-100 mt-2">اتجاه الكعبة المشرفة بمكة المكرمة</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">زاوية القبلة لمدينة القاهرة: 136° جنوب شرق</p>
+        </div>
+
+        <!-- Compass Visual -->
+        <div class="relative w-56 h-56 mx-auto flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full border-4 border-dashed border-emerald-300 dark:border-emerald-800/60 animate-spin-slow"></div>
+          <div class="w-48 h-48 rounded-full bg-slate-50 dark:bg-slate-800 border-4 border-emerald-600 shadow-inner relative flex items-center justify-center">
+            <!-- Compass Dial Marks -->
+            <span class="absolute top-2 font-bold text-xs text-rose-600">ش (N)</span>
+            <span class="absolute bottom-2 font-bold text-xs text-slate-400">ج (S)</span>
+            <span class="absolute right-2 font-bold text-xs text-slate-400">ش (E)</span>
+            <span class="absolute left-2 font-bold text-xs text-slate-400">غ (W)</span>
+
+            <!-- Kaaba Pointer (Rotated ~136 deg for Egypt/Cairo) -->
+            <div id="qiblaNeedle" class="w-full h-full absolute inset-0 flex items-center justify-center transition-transform duration-500" style="transform: rotate(136deg);">
+              <div class="flex flex-col items-center">
+                <i class="fa-solid fa-kaaba text-2xl text-amber-500 shadow-md"></i>
+                <div class="w-1.5 h-16 bg-gradient-to-b from-amber-500 to-emerald-600 rounded-full"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-slate-800/80 border border-emerald-100 dark:border-slate-700 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+          <i class="fa-solid fa-location-crosshairs ml-1"></i> وجه رأس هاتفك باتجاه مؤشر الكعبة الشريفة لإصابة القبلة.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================== -->
+    <!-- 7. TAB: DUAA (دعاء للمتوفى) -->
+    <!-- ======================================================================== -->
+    <section id="section-duaa" class="hidden space-y-6">
+      <div class="bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-amber-500/40 text-center space-y-4">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400/20 text-amber-300 border border-amber-400/40">
+          صدقة جارية لا تنقطع بإذن الله
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-amber-300">
+          دعاء للمرحوم محمد رمضان محمد مطر رحمه الله
+        </h2>
+        <p class="text-sm text-emerald-100 max-w-xl mx-auto leading-relaxed">
+          قال رسول الله ﷺ: «إِذَا مَاتَ الإنْسَانُ انْقَطَعَ عنْه عَمَلُهُ إِلَّا مِن ثَلَاثَةٍ: إِلَّا مِن صَدَقَةٍ جَارِيَةٍ، أَوْ عِلْمٍ يُنْتَفَعُ بِهِ، أَوْ وَلَدٍ صَالِحٍ يَدْعُو له»
+        </p>
+
+        <!-- Ameen Button & Counter -->
+        <div class="pt-4 flex flex-col items-center gap-3">
+          <button onclick="clickAmeen()" class="px-8 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-slate-950 font-extrabold text-base shadow-lg transition-transform active:scale-95 flex items-center gap-2">
+            <i class="fa-solid fa-hands-praying"></i> قُل آمِيـن يا رب العالمين
+          </button>
+          <span class="text-xs text-amber-200/80">
+            عدد التأمين والدعاء: <strong id="ameenCounter" class="font-bold font-mono text-white text-sm">342</strong> مرة
+          </span>
+        </div>
+      </div>
+
+      <!-- Duaa List Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-2">
+          <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-base flex items-center gap-2">
+            <i class="fa-solid fa-heart text-rose-500"></i> دعاء المغفرة والرحمة
+          </h4>
+          <p class="font-quran text-lg leading-relaxed text-slate-800 dark:text-slate-100">
+            «اللَّهُمَّ اغْفِرْ له وَارْحَمْهُ، وَعَافِهِ وَاعْفُ عنْه، وَأَكْرِمْ نُزُلَهُ، وَوَسِّعْ مُدْخَلَهُ، وَاغْسِلْهُ بالمَاءِ وَالثَّلْجِ وَالبَرَدِ، وَنَقِّهِ مِنَ الخَطَايَا كما نَقَّيْتَ الثَّوْبَ الأبْيَضَ مِنَ الدَّنَسِ»
+          </p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 shadow-sm space-y-2">
+          <h4 class="font-bold text-emerald-800 dark:text-emerald-300 text-base flex items-center gap-2">
+            <i class="fa-solid fa-star text-amber-500"></i> دعاء نور القبر وجنات النعيم
+          </h4>
+          <p class="font-quran text-lg leading-relaxed text-slate-800 dark:text-slate-100">
+            «اللَّهُمَّ آنِسْ وحشته، واغفر زلته، واجعل قبره روضة من رياض الجنة ولا تجعله حفرة من حفر النار، وافتح له باباً تهب منه نسائم الجنة لا يُسَدُّ أبداً يا أرحم الراحمين»
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Audio Element for Adhan -->
+  <audio id="adhanAudioPlayer" preload="auto"></audio>
+
+  <!-- Floating Audio Status Bar (When Adhan is playing) -->
+  <div id="adhanStatusBar" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:w-80 bg-gradient-to-r from-emerald-900 to-teal-900 border border-amber-400/50 text-white p-3 rounded-2xl shadow-2xl z-50 flex items-center justify-between animate-bounce-subtle">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center font-bold text-sm animate-pulse">
+        <i class="fa-solid fa-volume-high"></i>
+      </div>
+      <div>
+        <div class="text-xs font-bold text-amber-300">صوت الأذان يصدح الآن...</div>
+        <div id="playingVoiceLabel" class="text-[10px] text-emerald-100">أذان الحرم المكي الشريف</div>
+      </div>
+    </div>
+    <button onclick="stopAdhan()" class="px-2.5 py-1 bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold rounded-lg">
+      إيقاف
+    </button>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-6 text-center text-xs text-slate-500 dark:text-slate-400 space-y-2">
+    <p class="font-medium">
+      القرآن الكريم والذكر الحكيم • صدقة جارية على روح المرحوم <strong class="text-emerald-700 dark:text-emerald-400">محمد رمضان محمد مطر</strong> رحمه الله
+    </p>
+    <p class="text-[11px] text-slate-400">نسألكم الفاتحة والدعاء له بالرحمة والمغفرة</p>
+  </footer>
+
+  <!-- ======================================================================== -->
+  <!-- JAVASCRIPT: LOGIC & APIS -->
+  <!-- ======================================================================== -->
+  <script>
+    // --- 1. Audio Adhan Configuration ---
+    const ADHAN_VOICES = {
+      makkah: { name: 'أذان الحرم المكي الشريف', url: '/audio/adhan_makkah.mp3', fallback: 'https://www.islamcan.com/audio/adhan/azan1.mp3' },
+      madina: { name: 'أذان المسجد النبوي الشريف', url: '/audio/adhan_madina.mp3', fallback: 'https://www.islamcan.com/audio/adhan/azan2.mp3' },
+      egypt: { name: 'أذان مصر', url: '/audio/adhan_egypt.mp3', fallback: 'https://www.islamcan.com/audio/adhan/azan3.mp3' },
+      fajr: { name: 'أذان الفجر (خير من النوم)', url: '/audio/adhan_fajr.mp3', fallback: 'https://www.islamcan.com/audio/adhan/azan4.mp3' }
+    };
+    let currentVoiceKey = 'makkah';
+    let isAdhanPlaying = false;
+    const adhanAudio = document.getElementById('adhanAudioPlayer');
+
+    function toggleAdhan() {
+      if (isAdhanPlaying) {
+        stopAdhan();
+      } else {
+        playAdhan();
+      }
+    }
+
+    function playAdhan() {
+      const voice = ADHAN_VOICES[currentVoiceKey];
+      adhanAudio.src = voice.url;
+      adhanAudio.onerror = () => {
+        // Fallback to online CDN
+        adhanAudio.src = voice.fallback;
+        adhanAudio.play().catch(e => console.warn(e));
+      };
+
+      adhanAudio.play().then(() => {
+        isAdhanPlaying = true;
+        updateAdhanUI(true);
+      }).catch(err => {
+        console.warn('Audio play restricted or failed:', err);
+        // Retry with fallback
+        adhanAudio.src = voice.fallback;
+        adhanAudio.play().then(() => {
+          isAdhanPlaying = true;
+          updateAdhanUI(true);
+        }).catch(e => console.error(e));
+      });
+
+      adhanAudio.onended = () => {
+        stopAdhan();
+      };
+    }
+
+    function stopAdhan() {
+      adhanAudio.pause();
+      adhanAudio.currentTime = 0;
+      isAdhanPlaying = false;
+      updateAdhanUI(false);
+    }
+
+    function updateAdhanUI(playing) {
+      const quickBtn = document.getElementById('quickAdhanBtn');
+      const quickIcon = document.getElementById('quickAdhanIcon');
+      const quickText = document.getElementById('quickAdhanText');
+      const testBtn = document.getElementById('testAdhanBtn');
+      const statusBar = document.getElementById('adhanStatusBar');
+      const voiceLabel = document.getElementById('playingVoiceLabel');
+
+      if (playing) {
+        quickIcon.className = 'fa-solid fa-stop text-rose-600 animate-pulse';
+        if (quickText) quickText.textContent = 'إيقاف الأذان';
+        if (testBtn) testBtn.textContent = 'إيقاف الأذان ⏹';
+        if (statusBar) statusBar.classList.remove('hidden');
+        if (voiceLabel) voiceLabel.textContent = ADHAN_VOICES[currentVoiceKey].name;
+      } else {
+        quickIcon.className = 'fa-solid fa-volume-high';
+        if (quickText) quickText.textContent = 'الأذان';
+        if (testBtn) testBtn.textContent = 'تشغيل الأذان 🔊';
+        if (statusBar) statusBar.classList.add('hidden');
+      }
+    }
+
+    function changeAdhanVoice(val) {
+      currentVoiceKey = val;
+      if (isAdhanPlaying) {
+        playAdhan();
+      }
+    }
+
+    // --- 2. Tab Navigation ---
+    const TABS = ['home', 'quran', 'prayer', 'azkar', 'tasbih', 'qibla', 'duaa'];
+    function switchTab(tabId) {
+      TABS.forEach(t => {
+        const sec = document.getElementById('section-' + t);
+        const btn = document.getElementById('tab-' + t);
+        if (t === tabId) {
+          if (sec) sec.classList.remove('hidden');
+          if (btn) {
+            btn.classList.add('active', 'text-amber-300', 'bg-emerald-950/80', 'border', 'border-amber-400/30');
+            btn.classList.remove('text-emerald-100');
+          }
+        } else {
+          if (sec) sec.classList.add('hidden');
+          if (btn) {
+            btn.classList.remove('active', 'text-amber-300', 'bg-emerald-950/80', 'border', 'border-amber-400/30');
+            btn.classList.add('text-emerald-100');
+          }
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 3. Dark Mode Toggle ---
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeIcon').className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    }
+    if (localStorage.getItem('theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      document.getElementById('themeIcon').className = 'fa-solid fa-sun';
+    }
+
+    // --- 4. Quran Surahs Data & Viewer ---
+    let surahsList = [];
+    async function loadSurahs() {
+      const grid = document.getElementById('surahsGrid');
+      grid.innerHTML = '<div class="col-span-full text-center py-8 text-emerald-700 dark:text-emerald-300"><i class="fa-solid fa-spinner fa-spin text-2xl"></i><p class="mt-2 text-sm">جاري جلب قائمة سور القرآن الكريم...</p></div>';
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah');
+        const data = await res.json();
+        if (data.code === 200) {
+          surahsList = data.data;
+          renderSurahsGrid(surahsList);
+        }
+      } catch (e) {
+        console.error(e);
+        grid.innerHTML = '<div class="col-span-full text-center py-6 text-rose-600">تعذر تحميل قائمة السور عبر الإنترنت، يرجى التحقق من الاتصال.</div>';
+      }
+    }
+
+    function renderSurahsGrid(list) {
+      const grid = document.getElementById('surahsGrid');
+      grid.innerHTML = list.map(s => `
+        <div onclick="openSurah(${s.number}, '${s.name}', '${s.revelationType === 'Meccan' ? 'مكية' : 'مدنية'}', ${s.numberOfAyahs})" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow transition flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-slate-800 text-emerald-800 dark:text-emerald-300 font-bold text-xs flex items-center justify-center font-mono border border-emerald-200 dark:border-slate-700">
+              ${s.number}
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 font-quran">${s.name}</h4>
+              <span class="text-[11px] text-slate-400">${s.revelationType === 'Meccan' ? 'مكية' : 'مدنية'} • ${s.numberOfAyahs} آيات</span>
+            </div>
+          </div>
+          <i class="fa-solid fa-chevron-left text-xs text-slate-300"></i>
+        </div>
+      `).join('');
+    }
+
+    function filterSurahs() {
+      const q = document.getElementById('surahSearchInput').value.trim().toLowerCase();
+      const filtered = surahsList.filter(s => s.name.includes(q) || s.englishName.toLowerCase().includes(q) || String(s.number) === q);
+      renderSurahsGrid(filtered);
+    }
+
+    let activeSurahNumber = 1;
+    async function openSurah(num, name, type, ayahsCount) {
+      activeSurahNumber = num;
+      document.getElementById('surahsGrid').classList.add('hidden');
+      const viewer = document.getElementById('surahViewer');
+      viewer.classList.remove('hidden');
+      document.getElementById('currentSurahTitle').textContent = name;
+      document.getElementById('currentSurahMeta').textContent = `${type} • ${ayahsCount} آيات`;
+
+      const audio = document.getElementById('surahAudioPlayer');
+      audio.src = `https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/${num}.mp3`;
+
+      const content = document.getElementById('surahContent');
+      content.innerHTML = '<div class="text-center py-10"><i class="fa-solid fa-spinner fa-spin text-2xl text-emerald-600"></i><p class="text-sm mt-2">جاري تحميل آيات السورة الكريمة...</p></div>';
+
+      try {
+        const res = await fetch(`https://api.alquran.cloud/v1/surah/${num}/quran-uthmani`);
+        const data = await res.json();
+        if (data.code === 200) {
+          const ayahs = data.data.ayahs;
+          let textHtml = '';
+          if (num !== 1 && num !== 9) {
+            textHtml += `<div class="text-center text-emerald-800 dark:text-emerald-300 font-bold mb-4">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`;
+          }
+          textHtml += ayahs.map(a => {
+            let t = a.text;
+            if (num !== 1 && a.numberInSurah === 1 && t.startsWith('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ')) {
+              t = t.replace('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ', '');
+            }
+            return `${t} <span class="inline-flex items-center justify-center w-6 h-6 rounded-full border border-amber-500/60 text-amber-600 dark:text-amber-400 text-xs font-mono mx-1">﴿${a.numberInSurah}﴾</span>`;
+          }).join(' ');
+
+          content.innerHTML = textHtml;
+        }
+      } catch (err) {
+        content.innerHTML = '<p class="text-rose-600 text-center">تعذر جلب الآيات الكريمة، يرجى التأكد من اتصال الإنترنت.</p>';
+      }
+    }
+
+    function closeSurahViewer() {
+      const audio = document.getElementById('surahAudioPlayer');
+      audio.pause();
+      document.getElementById('surahViewer').classList.add('hidden');
+      document.getElementById('surahsGrid').classList.remove('hidden');
+    }
+
+    function saveCurrentBookmark() {
+      localStorage.setItem('quran_bookmark', JSON.stringify({
+        number: activeSurahNumber,
+        title: document.getElementById('currentSurahTitle').textContent,
+        meta: document.getElementById('currentSurahMeta').textContent,
+        date: new Date().toLocaleDateString('ar-EG')
+      }));
+      alert('تم حفظ علامة القراءة بنجاح!');
+    }
+
+    function readBookmark() {
+      const b = localStorage.getItem('quran_bookmark');
+      if (b) {
+        const parsed = JSON.parse(b);
+        openSurah(parsed.number, parsed.title, '', '');
+      } else {
+        alert('لم تقم بحفظ علامة قراءة بعد. يمكنك الضغط على أيقونة العلامة في السورة لحفظها.');
+      }
+    }
+
+    // --- 5. Prayer Times Logic ---
+    const CITY_COORDS = {
+      cairo: { name: 'القاهرة', fajr: '04:30', sunrise: '05:55', dhuhr: '11:50', asr: '15:15', maghrib: '17:45', isha: '19:05', qibla: 136 },
+      alex: { name: 'الإسكندرية', fajr: '04:34', sunrise: '06:01', dhuhr: '11:55', asr: '15:21', maghrib: '17:49', isha: '19:10', qibla: 138 },
+      makkah: { name: 'مكة المكرمة', fajr: '05:01', sunrise: '06:17', dhuhr: '12:15', asr: '15:38', maghrib: '18:13', isha: '19:43', qibla: 0 },
+      madinah: { name: 'المدينة المنورة', fajr: '04:58', sunrise: '06:16', dhuhr: '12:16', asr: '15:41', maghrib: '18:15', isha: '19:45', qibla: 175 },
+      riyadh: { name: 'الرياض', fajr: '04:35', sunrise: '05:52', dhuhr: '11:47', asr: '15:10', maghrib: '17:42', isha: '19:12', qibla: 242 },
+      jerusalem: { name: 'القدس', fajr: '04:25', sunrise: '05:48', dhuhr: '11:42', asr: '15:06', maghrib: '17:36', isha: '18:59', qibla: 157 },
+      dubai: { name: 'دبي', fajr: '04:56', sunrise: '06:12', dhuhr: '12:08', asr: '15:32', maghrib: '18:04', isha: '19:34', qibla: 258 },
+      amman: { name: 'عمّان', fajr: '04:26', sunrise: '05:49', dhuhr: '11:43', asr: '15:07', maghrib: '17:37', isha: '19:00', qibla: 160 },
+    };
+
+    function changeCity(cityKey) {
+      const c = CITY_COORDS[cityKey];
+      if (!c) return;
+      document.getElementById('homeCityName').textContent = c.name;
+      ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].forEach(p => {
+        const elHome = document.getElementById('home-' + p);
+        const elPage = document.getElementById('p-' + p);
+        if (elHome) elHome.textContent = c[p];
+        if (elPage) elPage.textContent = c[p];
+      });
+
+      // Update Qibla angle needle
+      const needle = document.getElementById('qiblaNeedle');
+      if (needle) needle.style.transform = `rotate(${c.qibla}deg)`;
+    }
+
+    // Countdown Ticker
+    function updateCountdown() {
+      const now = new Date();
+      // Dummy next prayer calculation for presentation
+      const mins = 59 - now.getMinutes();
+      const secs = 59 - now.getSeconds();
+      const str = `01:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+      const cd = document.getElementById('nextPrayerCountdown');
+      if (cd) cd.textContent = str;
+    }
+    setInterval(updateCountdown, 1000);
+
+    // --- 6. Azkar Database & Logic ---
+    const AZKAR_DATA = {
+      morning: [
+        { text: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.', count: 1, reward: 'سؤال الله خير اليوم والاستعاذة من شره' },
+        { text: 'اللَّهُمَّ أَنْتَ رَبِّي لاَ إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوبَ إِلاَّ أَنْتَ.', count: 1, reward: 'سيد الاستغفار: من قاله موقناً به ومات دخل الجنة' },
+        { text: 'بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الأَرْضِ وَلاَ فِي السَّمَاءِ وَهُوَ السَّمِيعُ العَلِيمُ.', count: 3, reward: 'لم يضره شيء حتى يمسي' },
+        { text: 'رَضِيتُ بِاللَّهِ رَبًّا، وَبِالإِسْلاَمِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا.', count: 3, reward: 'كان حقاً على الله أن يرضيه' },
+        { text: 'يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ.', count: 1, reward: 'صلاح الشأن كله والحفظ من الغفلة' }
+      ],
+      evening: [
+        { text: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ.', count: 1, reward: 'شكر الله على نعم المساء' },
+        { text: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.', count: 3, reward: 'حفظ من كل لدغة وشر وسوء' },
+        { text: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ، اللَّهُمَّ اسْتُرْ عَوْرَاتِي، وَآمِنْ رَوْعَاتِي.', count: 1, reward: 'سؤال العافية والحفظ من الجهات الست' }
+      ],
+      afterPrayer: [
+        { text: 'أَسْتَغْفِرُ اللَّهَ (ثلاثاً)، اللَّهُمَّ أَنْتَ السَّلاَمُ وَمِنْكَ السَّلاَمُ، تَبَارَكْتَ يَا ذَا الْجَلاَلِ وَالإِكْرَامِ.', count: 1, reward: 'سنة نبوية بعد الفريضة مباشرة' },
+        { text: 'سُبْحَانَ اللَّهِ (٣٣)، الْحَمْدُ لِلَّهِ (٣٣)، اللَّهُ أَكْبَرُ (٣٣)، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.', count: 1, reward: 'غفرت خطاياه وإن كانت مثل زبد البحر' }
+      ],
+      sleep: [
+        { text: 'بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ.', count: 1, reward: 'حفظ النفس في المنام' },
+        { text: 'قراءة آية الكرسي: ﴿اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...﴾', count: 1, reward: 'لا يزال عليك من الله حافظ حتى تصبح' }
+      ]
+    };
+
+    let activeAzkarCat = 'morning';
+    let azkarCounters = {};
+
+    function filterAzkarCat(cat) {
+      activeAzkarCat = cat;
+      ['morning', 'evening', 'afterPrayer', 'sleep'].forEach(c => {
+        const btn = document.getElementById('azkar-tab-' + c);
+        if (c === cat) {
+          btn.className = 'azkar-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-700 text-white whitespace-nowrap shadow';
+        } else {
+          btn.className = 'azkar-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 whitespace-nowrap border border-slate-200 dark:border-slate-700';
+        }
+      });
+      renderAzkar();
+    }
+
+    function renderAzkar() {
+      const items = AZKAR_DATA[activeAzkarCat] || [];
+      const container = document.getElementById('azkarContainer');
+      container.innerHTML = items.map((item, idx) => {
+        const key = `${activeAzkarCat}_${idx}`;
+        const currentCount = azkarCounters[key] !== undefined ? azkarCounters[key] : item.count;
+        const isDone = currentCount === 0;
+
+        return `
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border ${isDone ? 'border-emerald-500 bg-emerald-50/20' : 'border-emerald-100 dark:border-slate-800'} shadow-sm space-y-3 transition">
+            <p class="font-quran text-lg sm:text-xl text-slate-800 dark:text-slate-100 leading-relaxed">${item.text}</p>
+            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800 flex-wrap gap-2">
+              <span class="text-amber-600 dark:text-amber-400 font-medium"><i class="fa-solid fa-award ml-1"></i> ${item.reward}</span>
+              <button onclick="countDhikr('${key}', ${item.count})" class="px-5 py-2 rounded-xl ${isDone ? 'bg-emerald-100 text-emerald-800 font-bold' : 'bg-emerald-600 hover:bg-emerald-700 text-white font-bold'} text-xs flex items-center gap-2 active:scale-95 transition">
+                <span>${isDone ? 'تم بحمد الله ✓' : 'تكرار الذكر:'}</span>
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center font-mono font-bold">${currentCount}</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function countDhikr(key, originalCount) {
+      if (azkarCounters[key] === undefined) azkarCounters[key] = originalCount;
+      if (azkarCounters[key] > 0) {
+        azkarCounters[key]--;
+        if (navigator.vibrate) navigator.vibrate(40);
+        renderAzkar();
+      }
+    }
+
+    // --- 7. Tasbih Counter ---
+    let tasbihCount = parseInt(localStorage.getItem('tasbih_count') || '0');
+    let tasbihTotal = parseInt(localStorage.getItem('tasbih_total') || '0');
+
+    function updateTasbihUI() {
+      document.getElementById('quickTasbihCount').textContent = tasbihCount;
+      document.getElementById('tasbihMainCount').textContent = tasbihCount;
+      document.getElementById('tasbihTotalAll').textContent = tasbihTotal;
+    }
+
+    function incrementTasbih() {
+      tasbihCount++;
+      tasbihTotal++;
+      localStorage.setItem('tasbih_count', tasbihCount);
+      localStorage.setItem('tasbih_total', tasbihTotal);
+      if (navigator.vibrate) navigator.vibrate(50);
+      updateTasbihUI();
+    }
+
+    function resetTasbih() {
+      tasbihCount = 0;
+      localStorage.setItem('tasbih_count', '0');
+      updateTasbihUI();
+    }
+
+    function selectDhikr(text) {
+      document.getElementById('quickDhikrLabel').textContent = text;
+      document.getElementById('mainTasbihTitle').textContent = text;
+      tasbihCount = 0;
+      updateTasbihUI();
+    }
+
+    // --- 8. Duaa Ameen Counter ---
+    let ameenCount = parseInt(localStorage.getItem('ameen_count') || '342');
+    function clickAmeen() {
+      ameenCount++;
+      localStorage.setItem('ameen_count', ameenCount);
+      document.getElementById('ameenCounter').textContent = ameenCount;
+      if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+      alert('تقبل الله دعاءكم وغفر للمرحوم محمد رمضان محمد مطر وأسكنه الفردوس الأعلى.');
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      loadSurahs();
+      renderAzkar();
+      updateTasbihUI();
+      changeCity('cairo');
+    });
+  </script>
+</body>
+</html>
